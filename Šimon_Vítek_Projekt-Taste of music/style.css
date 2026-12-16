@@ -1,0 +1,260 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&display=swap");
+
+/* barvy celého webu */
+:root {
+  --tmava: #1a1a1c;
+  --seda: #2c2c30;
+  --seda-svetla: #45454b;
+  --text: #f4f2f0;
+  --text-slabsi: #bdb9b6;
+  --oranzova: #ff8c1a;
+  --cervena: #d2301c;
+  --oranzova-tmava: rgba(150, 62, 0, 0.3); /* poslední číslo je průhlednost */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* prvky s atributem hidden se nesmí zobrazit ani když mají nastavený display */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding-bottom: 110px; /* místo pro přehrávač dole */
+  font-family: "Unbounded", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  background: var(--tmava);
+  color: var(--text);
+  color-scheme: dark; /* tmavý bude i přehrávač */
+}
+
+/* rozmazaný obal za celou stránkou */
+#pozadi {
+  position: fixed;
+  inset: -80px; /* přesah aby nebyly vidět rozmazané okraje */
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  filter: blur(40px) brightness(0.45);
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+#pozadi.zobrazeno {
+  opacity: 1;
+}
+
+header {
+  padding: 32px 20px 24px;
+  background: var(--oranzova-tmava);
+}
+
+header > * {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h1 {
+  margin-top: 0;
+  margin-bottom: 4px;
+  font-size: 40px;
+}
+
+header p {
+  margin: 0;
+}
+
+/* logo vedle názvu */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.logo img {
+  width: 110px;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+/* vyhledávání */
+form {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  background: var(--seda);
+  color: var(--text);
+  border: 1px solid var(--seda-svetla);
+  border-radius: 6px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background: var(--seda-svetla);
+  color: var(--text);
+}
+
+button:hover,
+form button {
+  background: var(--oranzova);
+  color: var(--tmava);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--oranzova);
+  outline-offset: 2px;
+}
+
+form button {
+  padding: 12px 20px;
+  font-weight: bold;
+}
+
+#historie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+#historie button {
+  padding: 6px 12px;
+}
+
+/* dva sloupce: výsledky a playlist */
+main {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 32px;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+
+section {
+  min-width: 0;
+}
+
+.seznam {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* jedna písnička */
+.pisnicka {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  background: var(--seda);
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.pisnicka img {
+  width: 60px;
+  height: 60px;
+  border-radius: 4px;
+  background: var(--seda-svetla);
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+}
+
+.info strong,
+.info span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.info span {
+  color: var(--text-slabsi);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.pisnicka button {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  font-size: 18px;
+}
+
+/* právě hrající písnička */
+.pisnicka.hraje {
+  background: var(--cervena);
+}
+
+.pisnicka.hraje .info span {
+  color: white;
+}
+
+/* přehrávač */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 12px 20px;
+  background: var(--tmava);
+  border-top: 2px solid var(--oranzova);
+}
+
+#prave-hraje {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* mobil */
+@media (max-width: 760px) {
+  .logo img {
+    width: 80px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  #prave-hraje,
+  audio {
+    max-width: 100%;
+  }
+}
